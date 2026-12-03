@@ -1,7 +1,47 @@
-## [1.1.0]
+## [1.2.3] - 2026-12-03
 
-- **Ecosystem Synchronization**:
-  - Aligned with `libhyle` 1.5 token storage and `libbud` 1.0.2 namespaced WASM host imports.
+### Changed
+- **Accessible Sort State & Pagination Indicator (`src/table.c`)**:
+  - Emit `aria-sort` and `hyle-sort-active` class on the active sort column header and render `Page N / M` pagination label (`63ca6cf`).
+
+## [1.2.2] - 2026-12-02
+
+### Added
+- **Mobile Static Libraries (`android-lib` + `ios-lib`) (`.github/workflows/ci.yml`)**:
+  - Enabled Android (`arm64-v8a`, `x86_64`) and iOS (`arm64` device/simulator + `libhyle-bud.xcframework.zip`) static library packaging and publishing (`c39fe69`, `ab46239`).
+
+### Changed
+- **`libstele` `stl_json` Migration (`include/hyle-bud/hyle-bud.h`, `npm/include/hyle-bud/hyle-bud.h`, `src/libhyle-bud.c`, `src/picker.c`, `Makefile`, `hyle-bud.pc`, `npm/hyle-bud.pc`, `.github/workflows/ci.yml`)**:
+  - Replaced `json-c` with `libstele`'s `stl_json` across public headers, state/picker JSON serialization, pkg-config files, and CI dependencies (`9a20477`).
+- **Portable `libstele/mk` Build Modernization (`Makefile`, `Doxyfile`)**:
+  - Migrated to `include ttypt/include.mk` via Make search paths, dropped legacy `../mk` fallback, and eliminated duplicate `$(shell)`/`!=` forks (`d23ae60`, `868fdd1`, `bcbc5ab`, `1ae52ac`, `767a3b9`).
+- **Standardized Package Metadata (`npm/package.json`, `npm/README.md`)**:
+  - Standardized author (`Paulo Quirino <quirinpa@gmail.com>`), `BSD-2-Clause` license, and expanded `npm/README.md` documentation (`78c0a1f`).
+
+### Removed
+- **Duplicate Fragment Script (`htdocs/hyle-fragments.js`, `npm/dist/hyle-fragments.js`)**:
+  - Removed redundant `htdocs/hyle-fragments.js` and `npm/dist/hyle-fragments.js` (`07797d6`); partial-refresh fragment caching and Web HAL capability registration live in `htdocs/hyle-cap.js` and `npm/dist/hyle-cap.js` (`@tty-pt/hyle-bud/cap`).
+
+## [1.2.1] - 2026-11-16
+
+### Changed
+- **Windows (`winget` / MinGW-w64) Packaging (`Makefile`, `.github/workflows/ci.yml`)**:
+  - Added `LDLIBS-libhyle-bud-Windows := -lhyle-source -lstele` and configured `winget` in `publish_to` (`deb`, `apk`, `rpm`, `pacman`, `brew`, `openbsd`, `winget`).
+
+## [1.2.0] - 2026-11-13
+
+### Added
+- **Fragment Engine, Capability Module & In-Memory Cache (`htdocs/hyle-fragments.js`, `htdocs/hyle-cap.js`, `npm/dist/hyle-cap.js`, `src/hyle-bud-cache.c`)**:
+  - Implemented fragment caching, client-side rendering (`hyle-fragments.js`), and Web HAL capability registration (`hyle-cap.js`).
+  - Added in-memory cache operations in `src/hyle-bud-cache.c` and exported APIs in `include/hyle-bud/hyle-bud.h`.
+  - Added form parsing, filter enhancements, and table row render optimizations.
+
+## [1.1.1] - 2026-11-03
+
+- **Standalone `@tty-pt/hyle-bud` Package & Ecosystem Synchronization**:
+  - Published `@tty-pt/hyle-bud` providing schema table and form binding helpers for modern Node.js and Web applications.
+  - Linked against decoupled `@tty-pt/bud` and `@tty-pt/hyle`.
+  - Aligned with `libhyle` token storage and `libbud` namespaced WASM host imports.
   - Hardened pure-C isomorphic field filters and table bindings.
 
 ## [1.0.1]

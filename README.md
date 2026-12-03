@@ -1,5 +1,6 @@
 # libhyle-bud
 
+[![npm](https://img.shields.io/badge/npm-@tty--pt/hyle--bud-CB3837?logo=npm)](npm/README.md)
 [![C99](https://img.shields.io/badge/C-C99-555?logo=c)](#)
 [![BSD-2-Clause](https://img.shields.io/badge/License-BSD--2--Clause-blue)](#)
 [![Hyle × Bud bridge](https://img.shields.io/badge/bridge-hyle%E2%80%94bud-8B5CF6)](#)
@@ -93,14 +94,30 @@ cc form_demo.c $(pkg-config --cflags --libs hyle-bud) -o form_demo
 ## 4. Installation & Build
 
 ### Prebuilt Packages
-Prebuilt packages are distributed on tty.pt for Linux (APT / Alpine / Arch / Fedora-RHEL), macOS (Homebrew), Windows (winget / MSYS2), and OpenBSD. Follow the [installation instructions](https://github.com/tty-pt/ci/blob/main/docs/install.md) and use **libhyle-bud** as the package name.
+Prebuilt packages are distributed on tty.pt for Linux (APT / Alpine / Arch / Fedora-RHEL), macOS (Homebrew), Windows (winget / MSYS2), and OpenBSD, and mobile static sysroots for Android (`https://tty.pt/android/` — `arm64-v8a`, `armeabi-v7a`, `x86_64`) and iOS (`https://tty.pt/ios/` — `libhyle-bud.xcframework`). Follow the [installation instructions](https://github.com/tty-pt/ci/blob/main/docs/install.md) and use **libhyle-bud** as the package name.
 
 ### Build from Source
+Builds use shared `libstele` rules (`include ttypt/include.mk`):
 ```sh
 make                  # builds lib/libhyle-bud.so
 make test             # run verification tests
 sudo make install     # install headers and library to system
 ```
+
+---
+
+## 5. JavaScript & WebAssembly Bindings (`@tty-pt/hyle-bud`)
+
+For browser, Node.js, and edge runtimes, `libhyle-bud` ships an isomorphic WebAssembly bridge on npm:
+
+```sh
+npm config set @tty-pt:registry https://tty.pt/npm/
+npm install @tty-pt/hyle-bud
+```
+
+See [npm/README.md](npm/README.md) for the full TypeScript and WebAssembly API reference.
+
+---
 
 ## License
 

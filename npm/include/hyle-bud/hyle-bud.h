@@ -57,8 +57,8 @@ typedef hyle_picker_buffer_t hyle_bud_picker_buffer_t;
 /** @brief Query-string budget for picker state. */
 #define HYLE_BUD_PICK_QS_BUDGET HYLE_PICKER_QS_BUDGET
 
-/** @brief Forward declaration of json-c's object type. */
-struct json_object;
+/** @brief Forward declaration of libstele's JSON object type. */
+struct stl_json;
 
 /**
  * @brief Parse picker JSON state into a view and its storage buffer.
@@ -79,13 +79,13 @@ void hyle_bud_picker_state_from_json(
         hyle_bud_picker_buffer_t *buf, hyle_bud_picker_view_t *pv_out);
 
 /**
- * @brief Write a picker view's options and selections into a json-c object.
+ * @brief Write a picker view's options and selections into a stl_json object.
  *
  * @param[in] pv     Picker view to serialize.
- * @param[in] j_root json-c object to add the pick_opts/pick_sel keys to.
+ * @param[in] j_root stl_json object to add the pick_opts/pick_sel keys to.
  */
 void hyle_bud_picker_state_to_json(
-        const hyle_bud_picker_view_t *pv, struct json_object *j_root);
+        const hyle_bud_picker_view_t *pv, struct stl_json *j_root);
 
 /**
  * @brief Translation callback type.
@@ -172,6 +172,24 @@ bud_node *hyle_bud_form(
         const char *csrf_token,
         const hyle_bud_picker_view_t *pv,
         const char *vstr_val);
+
+/**
+ * @brief Render a standalone input control with label and container.
+ */
+bud_node *hyle_bud_input(
+        const char *name,
+        const char *label,
+        const char *val,
+        const char *type,
+        const char *class_name);
+
+/**
+ * @brief Render a standalone input field derived from a Hyle schema field descriptor.
+ */
+bud_node *hyle_bud_field(
+        const hyle_schema_desc_t *field,
+        const char *val,
+        const char *class_name);
 
 /*
  * Schema-Driven Generic Filter Component (Entity Pattern)
@@ -628,9 +646,9 @@ int hyle_bud_picker_view_collect_auto_fields_schema(
  * C-Struct to JSON State Overlays for WASM Hydration
  */
 /**
- * @brief Add a C state struct's fields to a json-c object.
+ * @brief Add a C state struct's fields to a stl_json object.
  *
- * @param[in] jo       json-c object to populate.
+ * @param[in] jo       stl_json object to populate.
  * @param[in] state    C struct to read fields from.
  * @param[in] fields   Zero-terminated bud field descriptor array.
  * @param[in] int_kind Field kind treated as int.
@@ -638,7 +656,7 @@ int hyle_bud_picker_view_collect_auto_fields_schema(
  * @return 0 on success, -1 on NULL arguments.
  */
 int hyle_bud_state_overlay_from_desc(
-        struct json_object *jo,
+        struct stl_json *jo,
         const void *state,
         const bud_field_desc_t *fields,
         int int_kind,
@@ -653,14 +671,56 @@ int hyle_bud_state_overlay_from_desc(
  * @param[in] fields    Zero-terminated bud field descriptor array.
  * @param[in] int_kind  Field kind treated as int.
  * @param[in] str_kind  Field kind treated as string.
- * @return json-c array object, or NULL on allocation failure.
+ * @return stl_json array object, or NULL on allocation failure.
  */
-struct json_object *hyle_bud_state_overlay_array(
+struct stl_json *hyle_bud_state_overlay_array(
         const void *items,
         int count,
         size_t elem_size,
         const bud_field_desc_t *fields,
         int int_kind,
         int str_kind);
+
+/* ── Client-side in-memory cache for queries and table slices ─────────── */
+
+/**
+ * @brief Store a query result or table slice in the client-side cache.
+ * @param[in] dataset_id Dataset identifier (e.g. "song" or "song.items").
+ * @param[in] query_str  Query string or request key.
+ * @param[in] json       JSON state or response string to cache.
+ * @param[in] len        Length of @p json in bytes (or 0 to measure via strlen).
+ * @return 0 on success, negative on error.
+ */
+int hyle_bud_cache_put(
+        const char *dataset_id, const char *query_str, const char *json,
+        size_t len);
+
+/**
+ * @brief Retrieve a cached query result or table slice.
+ * @param[in]  dataset_id Dataset identifier.
+ * @param[in]  query_str  Query string or request key.
+ * @param[out] len_out    Optional pointer to receive length in bytes.
+ * @return Pointer to cached JSON string, or NULL if not in cache.
+ */
+const char *hyle_bud_cache_get(
+        const char *dataset_id, const char *query_str, size_t *len_out);
+
+/**
+ * @brief Invalidate all cache entries matching a dataset identifier.
+ * @param[in] dataset_id Dataset identifier (or NULL to invalidate all datasets).
+ */
+void hyle_bud_cache_invalidate(const char *dataset_id);
+
+/**
+ * @brief Clear all entries in the client-side cache.
+ */
+void hyle_bud_cache_clear(void);
+
+/**
+ * @brief Return the number of active cached entries for a dataset.
+ * @param[in] dataset_id Dataset identifier (or NULL for total across all datasets).
+ * @return Number of cached entries.
+ */
+size_t hyle_bud_cache_count(const char *dataset_id);
 
 #endif

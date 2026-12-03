@@ -416,64 +416,47 @@ void hyle_bud_picker_state_from_json(
 }
 
 #ifndef __wasm__
-#if __has_include(<json-c/json.h>)
-#include <json-c/json.h>
+#include <ttypt/stl_json.h>
 void hyle_bud_picker_state_to_json(
-        const hyle_bud_picker_view_t *pv, struct json_object *j_root)
+        const hyle_bud_picker_view_t *pv, struct stl_json *j_root)
 {
 	if (!pv || !j_root || pv->n <= 0)
 		return;
 	const hyle_bud_picker_entry_t *pe = &pv->entries[0];
-	json_object *j_opts = json_object_new_array();
-	json_object *j_sel = json_object_new_array();
+	stl_json_t *j_opts = stl_json_new_arr();
+	stl_json_t *j_sel = stl_json_new_arr();
 	int oi;
 
 	for (oi = 0; oi < pe->npage && oi < HYLE_BUD_PICKER_MAX_OPTS; oi++) {
 		const hyle_bud_option_t *o = &pe->page_opts[oi];
-		json_object *jo;
+		stl_json_t *jo;
 
 		if (!o || !o->id)
 			continue;
-		jo = json_object_new_object();
-		json_object_object_add(
-		        jo, "id", json_object_new_string(o->id));
-		json_object_object_add(
-		        jo, "label",
-		        json_object_new_string(o->label ? o->label : o->id));
-		json_object_array_add(j_opts, jo);
+		jo = stl_json_new_obj();
+		stl_json_obj_set_str(jo, "id", o->id);
+		stl_json_obj_set_str(jo, "label", o->label ? o->label : o->id);
+		stl_json_arr_add(j_opts, jo);
 	}
 	for (oi = 0; oi < pe->nsel && oi < HYLE_BUD_PICKER_MAX_SEL; oi++) {
 		const hyle_bud_option_t *o = &pe->sel[oi];
-		json_object *jo;
+		stl_json_t *jo;
 
 		if (!o || !o->id)
 			continue;
-		jo = json_object_new_object();
-		json_object_object_add(
-		        jo, "id", json_object_new_string(o->id));
-		json_object_object_add(
-		        jo, "label",
-		        json_object_new_string(o->label ? o->label : o->id));
-		json_object_array_add(j_sel, jo);
+		jo = stl_json_new_obj();
+		stl_json_obj_set_str(jo, "id", o->id);
+		stl_json_obj_set_str(jo, "label", o->label ? o->label : o->id);
+		stl_json_arr_add(j_sel, jo);
 	}
-	json_object_object_add(j_root, "pick_opts", j_opts);
-	json_object_object_add(j_root, "pick_sel", j_sel);
-	json_object_object_add(
-	        j_root, "pick_per_page", json_object_new_int(pe->per_page));
-	json_object_object_add(
-	        j_root, "pick_total", json_object_new_int(pe->total));
+	stl_json_obj_set(j_root, "pick_opts", j_opts);
+	stl_json_obj_set(j_root, "pick_sel", j_sel);
+	stl_json_obj_set_int(j_root, "pick_per_page", pe->per_page);
+	stl_json_obj_set_int(j_root, "pick_total", pe->total);
 }
 #else
 void hyle_bud_picker_state_to_json(
-        const hyle_bud_picker_view_t *pv, struct json_object *j_root)
-{
-	(void)pv;
-	(void)j_root;
-}
-#endif
-#else
-void hyle_bud_picker_state_to_json(
-        const hyle_bud_picker_view_t *pv, struct json_object *j_root)
+        const hyle_bud_picker_view_t *pv, struct stl_json *j_root)
 {
 	(void)pv;
 	(void)j_root;

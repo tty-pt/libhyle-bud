@@ -1,5 +1,5 @@
-#if __has_include(<json-c/json.h>) && !defined(__wasm__)
-#include <json-c/json.h>
+#ifndef __wasm__
+#include <ttypt/stl_json.h>
 #endif
 #include <bud/bud.h>
 #include <hyle-bud/hyle-bud.h>
@@ -18,9 +18,9 @@ const char *hyle_bud_tr(const char *msgid)
 	return msgid ? msgid : "";
 }
 
-#if __has_include(<json-c/json.h>) && !defined(__wasm__)
+#ifndef __wasm__
 int hyle_bud_state_overlay_from_desc(
-        struct json_object *jo,
+        struct stl_json *jo,
         const void *state,
         const bud_field_desc_t *fields,
         int int_kind,
@@ -31,19 +31,16 @@ int hyle_bud_state_overlay_from_desc(
 	for (const bud_field_desc_t *f = fields; f->key; f++) {
 		if (f->kind == int_kind) {
 			int val = *(const int *)((const char *)state + f->offset);
-			json_object_object_add(
-			        jo, f->key, json_object_new_int(val));
+			stl_json_obj_set_int(jo, f->key, val);
 		} else if (f->kind == str_kind) {
 			const char *val = (const char *)state + f->offset;
-			json_object_object_add(
-			        jo, f->key,
-			        json_object_new_string(val ? val : ""));
+			stl_json_obj_set_str(jo, f->key, val ? val : "");
 		}
 	}
 	return 0;
 }
 
-struct json_object *hyle_bud_state_overlay_array(
+struct stl_json *hyle_bud_state_overlay_array(
         const void *items,
         int count,
         size_t elem_size,
@@ -51,17 +48,17 @@ struct json_object *hyle_bud_state_overlay_array(
         int int_kind,
         int str_kind)
 {
-	struct json_object *ja = json_object_new_array();
+	struct stl_json *ja = stl_json_new_arr();
 	if (!ja)
 		return NULL;
 	for (int i = 0; i < count; i++) {
 		const void *item = (const char *)items + (size_t)i * elem_size;
-		struct json_object *jo = json_object_new_object();
+		struct stl_json *jo = stl_json_new_obj();
 		if (!jo)
 			continue;
 		hyle_bud_state_overlay_from_desc(
 		        jo, item, fields, int_kind, str_kind);
-		json_object_array_add(ja, jo);
+		stl_json_arr_add(ja, jo);
 	}
 	return ja;
 }

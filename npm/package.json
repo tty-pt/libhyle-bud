@@ -1,10 +1,19 @@
 {
-  "name": "@ttypt/hyle-bud",
-  "version": "0.1.0",
+  "name": "@tty-pt/hyle-bud",
+  "version": "1.2.3",
   "type": "module",
   "description": "Universal Node.js and Browser bindings for libhyle-bud Schema-to-Bud UI Bridge",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./cap": {
+      "default": "./dist/hyle-cap.js"
+    }
+  },
   "files": [
     "dist",
     "include",
@@ -13,8 +22,18 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node -e 'console.log(\"@ttypt/hyle-bud built\")'",
+    "build": "node -e 'console.log(\"@tty-pt/hyle-bud built\")'",
     "test": "node --test tests/hyle-bud.test.mjs"
+  },
+  "peerDependencies": {
+    "@tty-pt/bud": ">=1.4.0",
+    "@tty-pt/hyle": ">=1.7.5",
+    "@tty-pt/stele": ">=1.9.0"
+  },
+  "devDependencies": {
+    "@tty-pt/bud": "^1.4.3",
+    "@tty-pt/hyle": "^1.7.5",
+    "@tty-pt/stele": "^1.9.0"
   },
   "keywords": [
     "hyle-bud",
@@ -25,6 +44,6 @@
     "bridge",
     "table"
   ],
-  "author": "Paulo Quirino",
+  "author": "Paulo Quirino <quirinpa@gmail.com>",
   "license": "BSD-2-Clause"
 }

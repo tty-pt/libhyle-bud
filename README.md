@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="libhyle-bud logo" width="220" />
+</p>
+
 # libhyle-bud
 
 [![npm](https://img.shields.io/badge/npm-@tty--pt/hyle--bud-CB3837?logo=npm)](npm/README.md)

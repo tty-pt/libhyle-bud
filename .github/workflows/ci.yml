@@ -1,26 +1,22 @@
-name: ci
+name: apple-sign
+
+# Apple-hardware-only signing & packaging workflow (Homebrew + iOS XCFramework
+# + darwin Node-API prebuilds). All non-Apple ecosystems (deb, apk, rpm, pacman,
+# openbsd, winget/Scoop, android-lib, node-arm64, npm, docs, /bark/open) are
+# built and published locally via `bark publish --open` (see .ttypt-pkg.env).
 
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 jobs:
-  build:
-    uses: tty-pt/ci/.github/workflows/all-in-one.yml@main
+  apple:
+    uses: tty-pt/ci/.github/workflows/macos-sign.yml@main
     with:
       name: libhyle-bud
-      run_tests: true
-      deps: "libstele,libhyle,libbud,libcorm,libhyle-source"
-      deps_openbsd: "libstele,libcorm,libhyle,libbud,libhyle-source"
-      deps_deb: "libstele,libcorm,libhyle,libbud,libhyle-source"
-      deps_apk: "libstele,libcorm,libhyle,libbud,libhyle-source"
-      deps_rpm: "libstele,libcorm,libhyle,libbud,libhyle-source"
-      deps_pacman: "libstele,libcorm,libhyle,libbud,libhyle-source"
+      formats: "brew,ios-lib"
       deps_brew: "libstele,libcorm,libhyle,libbud,libhyle-source"
-      deps_winget: "mingw-w64-x86_64-libiconv,mingw-w64-x86_64-pcre2,mingw-w64-x86_64-xxhash"
-      deps_winget_tty: "libstele,libcorm,liblemma,libhyle,libbud,libhyle-source"
-      publish_to: "deb,apk,rpm,pacman,brew,openbsd,winget,android-lib,ios-lib"
-      deps_android: "libstele,libcorm,liblemma,libhyle,libbud,libhyle-source"
       deps_ios: "libstele,libcorm,liblemma,libhyle,libbud,libhyle-source"
     secrets: inherit
